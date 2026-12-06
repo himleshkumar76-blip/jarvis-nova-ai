@@ -10,7 +10,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Extract project ZIP
-        run: for f in *.zip; do [ -f "$f" ] && unzip -o "$f" || true; done
+                run: for f in *.zip; do [ -f "$f" ] && unzip -o "$f" || true; done && sed -i 's/captureFeatureVector/captureEmbedding/g' app/src/main/java/com/jarvis/nova/VoiceEnrollActivity.kt
+                
       - uses: actions/setup-java@v4
         with:
           java-version: '17'
